@@ -1,0 +1,33 @@
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.so
+
+.github
+
+# Django
+# *.sqlite3
+# db.sqlite3
+media/
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+
+# Logs
+*.log
+
+
+# Cache
+*.cache
+*.egg-info/
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db

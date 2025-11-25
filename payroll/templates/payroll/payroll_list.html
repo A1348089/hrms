@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">All Payslips</h2>
+
+    <!-- Bulk Download Buttons -->
+    <div class="mb-3">
+        <a href="{% url 'payroll:download_payslips_pdf' %}" class="btn btn-danger btn-sm">
+            📄 Download All as PDF
+        </a>
+        <a href="{% url 'payroll:download_payslips_csv' %}" class="btn btn-success btn-sm">
+            📊 Download All as CSV
+        </a>
+    </div>
+
+    <!-- Payslips Table -->
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Employee</th>
+                <th>Month</th>
+                <th>Net Salary</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for payslip in payslips %}
+            <tr>
+                <td>{{ payslip.user.get_full_name|default:payslip.user.username }}</td>
+                <td>{{ payslip.salary_month|date:"F Y" }}</td>
+                <td>₹ {{ payslip.net_salary }}</td>
+                <td>
+                    <a href="{% url 'payroll:payslip_detail' payslip.id %}" class="btn btn-info btn-sm">View</a>
+                    <a href="{% url 'payroll:download_payslip_pdf' payslip.id %}" class="btn btn-outline-danger btn-sm">
+                        PDF
+                    </a>
+                    <a href="{% url 'payroll:download_payslip_csv' payslip.id %}" class="btn btn-outline-success btn-sm">
+                        CSV
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center">No payslips found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

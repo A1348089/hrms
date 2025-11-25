@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto mt-8 p-8 bg-white rounded-lg shadow-md">
+    <h2 class="text-2xl font-semibold text-center mb-6">👤 My Profile</h2>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <tbody>
+                <tr class="bg-gray-100">
+                    <th class="p-3 border-b font-medium">Username</th>
+                    <td class="p-3 border-b">{{ user_obj.username }}</td>
+                </tr>
+                <tr>
+                    <th class="p-3 border-b font-medium">Full Name</th>
+                    <td class="p-3 border-b">{{ user_obj.first_name }} {{ user_obj.last_name }}</td>
+                </tr>
+                <tr class="bg-gray-100">
+                    <th class="p-3 border-b font-medium">Email</th>
+                    <td class="p-3 border-b">{{ user_obj.email }}</td>
+                </tr>
+                <tr>
+                    <th class="p-3 border-b font-medium">Role</th>
+                    <td class="p-3 border-b">{{ user_obj.get_role_display }}</td>
+                </tr>
+                <tr class="bg-gray-100">
+                    <th class="p-3 border-b font-medium">User Code</th>
+                    <td class="p-3 border-b">{{ user_obj.user_code }}</td>
+                </tr>
+                <tr>
+                    <th class="p-3 border-b font-medium">Company</th>
+                    <td class="p-3 border-b">
+                        {% if user_obj.company %}
+                            {{ user_obj.company.name }} ({{ user_obj.company.company_code }})
+                        {% else %}
+                            <span class="text-gray-500 italic">Not associated with a company</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr class="bg-gray-100">
+                    <th class="p-3 border-b font-medium">Date Joined</th>
+                    <td class="p-3 border-b">{{ user_obj.date_joined|date:"Y-m-d H:i" }}</td>
+                </tr>
+                <tr>
+                    <th class="p-3 font-medium">Is Verified?</th>
+                    <td class="p-3">
+                        {% if user_obj.is_verified %}
+                            ✅ Yes
+                        {% else %}
+                            ❌ No
+                        {% endif %}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-6">
+        <a href="{% url 'role_based_redirect' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md font-semibold inline-block">
+            🔙 Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

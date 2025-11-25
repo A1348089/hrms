@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}HR Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">📋 HR Dashboard</h2>
+  <p class="lead">Welcome, <strong>{{ user.username }}</strong>. Manage employee records, payroll, and leaves efficiently.</p>
+
+  <!-- Section: Employee Management -->
+  <div class="card mb-4 shadow-sm rounded-4">
+    <div class="card-header bg-primary text-white fw-bold">
+      👥 Employee Management
+    </div>
+    <div class="card-body">
+      <ul class="list-unstyled mb-0">
+        <li class="mb-2">
+          <a href="{% url 'leave:employee_hr_list' %}" class="text-decoration-none">
+            📄 View All Employee Records
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'leave:employee_records' %}" class="text-decoration-none">
+            🗃 Manage Individual Employee Records
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section: Leave Management -->
+  <div class="card mb-4 shadow-sm rounded-4">
+    <div class="card-header bg-success text-white fw-bold">
+      🗓 Leave Management
+    </div>
+    <div class="card-body">
+      <ul class="list-unstyled mb-0">
+        <li class="mb-2">
+          <a href="{% url 'leave:apply_leave' %}" class="text-decoration-none">
+            📅 Apply for Leave
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'leave:manage_leaves' %}" class="text-decoration-none">
+            🗂 Approve or Reject Leaves
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section: Payroll  -->
+  <div class="card mb-4 shadow-sm rounded-4">
+    <div class="card-header bg-secondary text-white fw-bold">
+      💰 Payroll
+    </div>
+    <div class="card-body">
+      <ul class="list-unstyled mb-0">
+        <li>
+          <a href="{% url 'payroll:home' %}" class="text-decoration-none">
+            💸 Manage Payroll
+          </a>
+
+        </li>
+        <li>
+          <a href="{% url 'payroll:payroll_list' %}" class="text-decoration-none">
+            💸 View Payroll Records
+          </a>
+                   
+        </li>
+        <li>
+          <a href="{% url 'leave:all_leave_balances' %}" class="btn btn-outline-primary">
+            📋📅 View Leave Balances</a>
+
+                   
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}HRMS{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header, footer {
+            background: #f1f1f1;
+            padding: 1rem;
+            text-align: center;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        nav {
+            margin-top: 1rem;
+        }
+        nav a {
+            margin: 0 0.5rem;
+            text-decoration: none;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌐 HRMS Platform</h1>
+
+        {% if user.is_authenticated %}
+            <p>Welcome, {{ user.username }} {% if user.role %} ({{ user.role }}){% endif %}</p>
+            <nav>
+                <a href="{% url 'profile' %}">My Profile</a>
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Logout</button>
+                </form>
+            </nav>
+        {% endif %}
+    </header>
+
+    <main>
+        <div class="container">
+            {% block content %}
+            <!-- Content goes here -->
+            {% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 HRMS System</p>
+    </footer>
+</body>
+</html>

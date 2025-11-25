@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Payslip PDF</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .container { padding: 20px; }
+        h2 { border-bottom: 1px solid #ccc; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { text-align: left; padding: 8px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Payslip for {{ payslip.user.username }} - {{ payslip.salary_month|date:"F Y" }}</h2>
+    <p><strong>Employee Name:</strong> {{ payslip.user.username }}</p>
+    <p><strong>Role:</strong> {{ payslip.user.role }}</p>
+    <p><strong>Salary Month:</strong> {{ payslip.salary_month|date:"F Y" }}</p>
+
+    <table>
+        <tr><th>Basic Pay</th><td>{{ payslip.basic_pay }}</td></tr>
+        <tr><th>HRA</th><td>{{ payslip.hra }}</td></tr>
+        <tr><th>Allowances</th><td>{{ payslip.allowances }}</td></tr>
+        <tr><th>Deductions</th><td>{{ payslip.deductions }}</td></tr>
+        <tr><th><strong>Net Salary</strong></th><td><strong>{{ payslip.net_salary }}</strong></td></tr>
+    </table>
+
+    <p style="margin-top: 40px;">Generated on: {{ payslip.created_at|date:"Y-m-d" }}</p>
+</div>
+</body>
+</html>

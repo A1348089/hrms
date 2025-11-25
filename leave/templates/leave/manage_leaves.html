@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">🗂 Manage Leave Requests</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Employee</th>
+                <th>Leave Type</th>
+                <th>Dates</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for leave in leaves %}
+                <tr>
+                    <td>{{ leave.user.get_full_name|default:leave.user.username }}</td>
+                    <td class="text-capitalize">{{ leave.leave_type }}</td>
+                    <td>{{ leave.start_date|date:"M d, Y" }} - {{ leave.end_date|date:"M d, Y" }}</td>
+                    <td>
+                        {% if leave.status == 'approved' %}
+                            <span class="badge bg-success">Approved</span>
+                        {% elif leave.status == 'rejected' %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if leave.status == 'pending' %}
+                            <a href="{% url 'leave:approve_leave' leave.id %}" class="btn btn-outline-success btn-sm me-1" title="Approve Leave">
+                                ✅ Approve
+                            </a>
+                            <a href="{% url 'leave:reject_leave' leave.id %}" class="btn btn-outline-danger btn-sm" title="Reject Leave">
+                                ❌ Reject
+                            </a>
+                        {% else %}
+                            <em>No actions</em>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No leave requests found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

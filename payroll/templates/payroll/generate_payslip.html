@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Generate Payslip</h2>
+    <form method="post" id="payslipForm">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="user">Select Employee:</label>
+            <select name="user" id="user" class="form-control" required>
+                {% for employee in employees %}
+                    <option value="{{ employee.id }}">{{ employee.get_full_name|default:employee.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="salary_month">Salary Month:</label>
+            <input type="month" name="salary_month" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="basic_pay">Basic Pay (₹):</label>
+            <input type="number" name="basic_pay" id="basic_pay" class="form-control" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+            <label for="hra">HRA (₹):</label>
+            <input type="number" name="hra" id="hra" class="form-control" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+            <label for="allowances">Allowances (₹):</label>
+            <input type="number" name="allowances" id="allowances" class="form-control" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+            <label for="deductions">Deductions (₹):</label>
+            <input type="number" name="deductions" id="deductions" class="form-control" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+            <label for="net_salary">Net Salary (Auto Calculated):</label>
+            <input type="text" id="net_salary" class="form-control" readonly>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Generate Payslip</button>
+    </form>
+</div>
+
+<script>
+    const basicPay = document.getElementById('basic_pay');
+    const hra = document.getElementById('hra');
+    const allowances = document.getElementById('allowances');
+    const deductions = document.getElementById('deductions');
+    const netSalary = document.getElementById('net_salary');
+
+    function calculateNetSalary() {
+        const b = parseFloat(basicPay.value) || 0;
+        const h = parseFloat(hra.value) || 0;
+        const a = parseFloat(allowances.value) || 0;
+        const d = parseFloat(deductions.value) || 0;
+        const net = b + h + a - d;
+        netSalary.value = net.toFixed(2);
+    }
+
+    [basicPay, hra, allowances, deductions].forEach(input => {
+        input.addEventListener('input', calculateNetSalary);
+    });
+</script>
+{% endblock %}

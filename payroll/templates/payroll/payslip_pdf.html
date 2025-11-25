@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Payslip</title>
+    <style>
+        body {
+            font-family: 'Helvetica', sans-serif;
+            margin: 40px;
+            font-size: 14px;
+            color: #333;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #222;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .header img {
+            height: 60px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            text-align: right;
+        }
+        .payslip-box {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 6px;
+            width: 100%;
+        }
+        .section-title {
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #555;
+        }
+        table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        .total {
+            font-weight: bold;
+            background-color: #f2f2f2;
+        }
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{% static 'images/logo.png' %}" alt="Company Logo">
+        <h1>Salary Payslip<br><span style="font-size:14px;">{{ payslip.salary_month|date:"F Y" }}</span></h1>
+    </div>
+
+    <div class="payslip-box">
+        <div class="section-title">Employee Details</div>
+        <table>
+            <tr>
+                <th>Name</th>
+                <td>{{ payslip.user.get_full_name|default:payslip.user.username }}</td>
+            </tr>
+            <tr>
+                <th>Employee ID</th>
+                <td>{{ payslip.user.id }}</td>
+            </tr>
+            <tr>
+                <th>Company</th>
+                <td>{{ payslip.user.company.name }}</td>
+            </tr>
+        </table>
+
+        <div class="section-title">Earnings</div>
+        <table>
+            <tr><th>Basic Pay</th><td>₹ {{ payslip.basic_pay }}</td></tr>
+            <tr><th>HRA</th><td>₹ {{ payslip.hra }}</td></tr>
+            <tr><th>Allowances</th><td>₹ {{ payslip.allowances }}</td></tr>
+        </table>
+
+        <div class="section-title">Deductions</div>
+        <table>
+            <tr><th>Deductions</th><td>₹ {{ payslip.deductions }}</td></tr>
+        </table>
+
+        <div class="section-title">Net Salary</div>
+        <table>
+            <tr class="total"><th>Total (Net)</th><td>₹ {{ payslip.net_salary }}</td></tr>
+        </table>
+    </div>
+
+    <div class="footer">
+        This payslip is computer generated and does not require a signature.
+    </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Leave Status</h2>
+<ul>
+    {% for leave in leaves %}
+    <li>{{ leave.leave_type }}: {{ leave.start_date }} to {{ leave.end_date }} — {{ leave.status }}</li>
+    {% empty %}
+    <li>No leave records found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

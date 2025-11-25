@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>👥 Company Staff List</h2>
+
+<h3>HRs</h3>
+<ul>
+  {% for hr in hrs %}
+    <li>{{ hr.username }} - {{ hr.email }}</li>
+  {% empty %}
+    <li>No HRs found.</li>
+  {% endfor %}
+</ul>
+
+<h3>Employees</h3>
+<ul>
+  {% for emp in employees %}
+    <li>{{ emp.username }} - {{ emp.email }}</li>
+  {% empty %}
+    <li>No employees found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

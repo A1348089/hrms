@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+
+<h2>Pending Join Requests</h2>
+
+{% if pending_users %}
+  <ul>
+    {% for user in pending_users %}
+      <li>
+        {{ user.username }} ({{ user.email }}) - Role: {{ user.role }}
+        <a href="{% url 'approve_user' user.id %}">✅ Approve</a> |
+        <a href="{% url 'reject_user' user.id %}">❌ Reject</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No pending requests.</p>
+{% endif %}
+
+<a href="{% url 'role_based_redirect' %}">Back to Dashboard</a>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>📊 Leave Balances</h2>
+
+<!-- 🔢 Leave Stats -->
+<div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+    <div style="flex: 1; background: #d4edda; padding: 1rem; border-radius: 8px; text-align: center;">
+        ✅ <strong>Approved:</strong> {{ leave_counts.approved }}
+    </div>
+    <div style="flex: 1; background: #fff3cd; padding: 1rem; border-radius: 8px; text-align: center;">
+        ⏳ <strong>Pending:</strong> {{ leave_counts.pending }}
+    </div>
+    <div style="flex: 1; background: #f8d7da; padding: 1rem; border-radius: 8px; text-align: center;">
+        ❌ <strong>Rejected:</strong> {{ leave_counts.rejected }}
+    </div>
+</div>
+
+<!-- 🔍 Search -->
+<form method="get" style="margin-bottom: 1rem;">
+    <input type="text" name="q" placeholder="Search by username" value="{{ query }}" style="padding: 0.5rem;">
+    <button type="submit" class="btn btn-primary">🔍 Search</button>
+</form>
+
+<!-- 📤 Export -->
+<div style="margin-bottom: 1rem;">
+    <a href="{% url 'leave:export_csv' %}" class="btn btn-outline-secondary">⬇️ Export CSV</a>
+    <a href="{% url 'leave:export_pdf' %}" class="btn btn-outline-secondary">📄 Export PDF</a>
+</div>
+
+<!-- 📋 Table -->
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+    <thead style="background-color: #f1f1f1;">
+        <tr>
+            <th>User</th>
+            <th>Sick (Used)</th>
+            <th>Casual (Used)</th>
+            <th>Earned (Used)</th>
+            <th>Total</th>
+            <th>Used</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in balances %}
+        <tr>
+            <td>{{ b.user.username }} ({{ b.user.role|title }})</td>
+            <td>{{ b.sick }} ({{ b.sick_used }})</td>
+            <td>{{ b.casual }} ({{ b.casual_used }})</td>
+            <td>{{ b.earned }} ({{ b.earned_used }})</td>
+            <td>{{ b.total }}</td>
+            <td>{{ b.used }}</td>
+            <td>
+                <a href="{% url 'leave:edit_leave_balance' b.user.id %}">✏️ Edit</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">No leave balances found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

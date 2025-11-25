@@ -1,0 +1,20 @@
+{% extends "authentication/base.html" %}
+{% block title %}Join Company{% endblock %}
+
+{% block content %}
+<h2>🔗 Join a Company</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>
+        {{ form.company_code.label_tag }}<br>
+        {{ form.company_code }}
+    </div>
+    <div>
+        {{ form.company_name.label_tag }}<br>
+        {{ form.company_name }}
+    </div>
+    <br>
+    <button type="submit" class="btn btn-primary">Request to Join</button>
+</form>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "authentication/base.html" %}
+{% block title %}Employer Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    .dashboard-heading {
+        background: linear-gradient(135deg, #122131, #0a1b2c);
+        color: white;
+        padding: 1rem;
+        border-radius: 2px;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    .stat-card {
+        border-radius: 3px;
+        box-shadow: 0 2px 4px rgba(35, 16, 67, 0.08);
+        padding: 0.5rem;
+        text-align: center;
+        color: white;
+        font-size: 1.2rem;
+    }
+    .card-gradient-success { background: linear-gradient(to right, #c1e4c9, #6ee488); }
+    .card-gradient-warning { background: linear-gradient(to right, #dfca8c, #d4ba6c); }
+    .card-gradient-danger  { background: linear-gradient(to right, #bd757d, #3f2023); }
+
+    .section-card {
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        background: #b9b8b8;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .list-group-item a { text-decoration: none; color: #000; }
+    .list-group-item:hover { background-color: #f8f9fa; }
+</style>
+
+<div class="container py-4" style="max-width: 1100px; margin: auto;">
+    
+    <!-- Heading -->
+    <div class="dashboard-heading">
+        <h2>👨‍💼 Employer Dashboard</h2>
+        <p class="mb-0">Manage your team, track leave stats, and onboard new members.</p>
+    </div>
+
+    <!-- Quick Leave Stats
+    <div class="row text-white mb-4">
+        <div class="col-md-2 mb-1">
+            <div class="stat-card card-gradient-success">
+                ✅ Approved<br><span class="fw-bold fs-2">{{ leave_counts.approved }}</span>
+            </div>
+        </div>
+        <div class="col-md-2 mb-1">
+            <div class="stat-card card-gradient-warning">
+                ⏳ Pending<br><span class="fw-bold fs-2">{{ leave_counts.pending }}</span>
+            </div>
+        </div>
+        <div class="col-md-2 mb-1">
+            <div class="stat-card card-gradient-danger">
+                ❌ Rejected<br><span class="fw-bold fs-2">{{ leave_counts.rejected }}</span>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Company Info -->
+    <div class="section-card">
+        <h4 class="mb-3">🏢 Company Information</h4>
+        <p><strong>Name:</strong> {{ user.company.name }}</p>
+        <p><strong>Code:</strong> {{ user.company.company_code }}</p>
+        <p><strong>Join Link:</strong> 
+            <a href="{{ request.build_absolute_uri }}join-company/" target="_blank" class="text-primary">
+                {{ request.build_absolute_uri }}join-company/
+            </a>
+        </p>
+    </div>
+
+    <!-- Leave Management Links -->
+    <div class="section-card">
+        <h4 class="mb-3">📋 Leave Management</h4>
+        <ul class="list-group">
+            <li class="list-group-item"><a href="{% url 'leave:apply_leave' %}">📝 Apply for Leave</a></li>
+            <li class="list-group-item"><a href="{% url 'leave:leave_status' %}">📄 My Leave Status</a></li>
+            <li class="list-group-item"><a href="{% url 'leave:all_leave_balances' %}">📊 View All Leave Balances</a></li>
+            <li class="list-group-item"><a href="{% url 'leave:manage_leaves' %}">🛠️ Approve/Reject Leave Requests</a></li>
+        </ul>
+    </div>
+
+    <!-- View Employees & HR -->
+    <div class="text-end mb-4">
+        <a href="{% url 'leave:employee_hr_list' %}" class="btn btn-outline-dark">
+            👥 View Employees & HRs
+        </a>
+    </div>
+
+    <!-- Join Requests -->
+    <div class="section-card">
+        <h4 class="mb-3">📝 Pending Join Requests</h4>
+        {% if pending_users %}
+            <ul class="list-group">
+                {% for u in pending_users %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ u.username }}</strong> ({{ u.role|title }})
+                    </div>
+                    <form action="{% url 'approve_user' u.id %}" method="post" class="mb-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-success">✅ Approve</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted">No pending requests.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

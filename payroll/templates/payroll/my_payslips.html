@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}My Payslips{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>💰 My Payslips</h2>
+
+    <table class="table table-bordered table-striped mt-3">
+        <thead class="thead-dark">
+            <tr>
+                <th>Month</th>
+                <th>Basic</th>
+                <th>HRA</th>
+                <th>Allowances</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+                <th>Download</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for payslip in payslips %}
+            <tr>
+                <td>{{ payslip.salary_month|date:"F Y" }}</td>
+                <td>₹{{ payslip.basic_pay }}</td>
+                <td>₹{{ payslip.hra }}</td>
+                <td>₹{{ payslip.allowances }}</td>
+                <td>₹{{ payslip.deductions }}</td>
+                <td><strong>₹{{ payslip.net_salary }}</strong></td>
+                <td>
+                    <a href="{% url 'payroll:payslip_download_pdf' payslip.id %}" class="btn btn-sm btn-outline-primary">PDF</a>
+                    <a href="{% url 'payroll:payslip_download_csv' payslip.id %}" class="btn btn-sm btn-outline-success">CSV</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">No payslips found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

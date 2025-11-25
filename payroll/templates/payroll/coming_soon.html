@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Payroll{% endblock %}
+
+{% block content %}
+<h2>💰 Payroll Management</h2>
+<ul class="list-unstyled">
+  <li>
+    <a href="{% url 'payroll:payroll_list' %}" class="btn btn-outline-primary mb-2">📄 View Payroll Records</a>
+  </li>
+  <li>
+    <a href="{% url 'payroll:generate' %}" class="btn btn-outline-success">🧾 Generate Payslip</a>
+  </li>
+</ul>
+{% endblock %}

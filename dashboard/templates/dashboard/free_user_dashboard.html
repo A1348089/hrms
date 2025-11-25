@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Free User Dashboard{% endblock %}
+
+{% block content %}
+<h2>🙋 Free User Dashboard</h2>
+<p>Welcome, {{ user.username }}. You're not part of any company yet.</p>
+<p><strong>Join a company using your invite code:</strong></p>
+
+<form method="post" action="{% url 'join_company' %}">
+  {% csrf_token %}
+  <input type="text" name="company_code" placeholder="Enter Company Code" required>
+  <button type="submit">Join</button>
+</form>
+{% endblock %}
